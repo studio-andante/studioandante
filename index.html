@@ -1,0 +1,111 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Studio Andante — Your private music space</title> <style> :root { --bg: #faf9f7; --surface: #ffffff; --ink: #1f1d1a; --ink-soft: #5c5650; --line: #e6e2dc; --accent: #8a6d3b; --accent-soft: #f3ede2; --radius: 12px; } * { box-sizing: border-box; } html, body { margin: 0; padding: 0; } body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 16px; } .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; } header.site { border-bottom: 1px solid var(--line); background: var(--surface); } header.site .wrap { display: flex; align-items: baseline; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; gap: 8px; } .brand { font-family: Georgia, "Times New Roman", serif; font-size: 22px; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; } .brand span { font-style: italic; color: var(--accent); } nav.site { display: flex; gap: 20px; flex-wrap: wrap; } nav.site a { color: var(--ink-soft); text-decoration: none; font-size: 14px; letter-spacing: 0.03em; text-transform: uppercase; } nav.site a.active { color: var(--accent); } nav.site a:hover { color: var(--ink); }
+.hero { padding: 96px 0 80px; border-bottom: 1px solid var(--line); }
+.hero h1 {
+font-family: Georgia, "Times New Roman", serif;
+font-weight: normal; font-size: 56px;
+margin: 0 0 16px; letter-spacing: -0.015em;
+}
+.hero p { font-size: 20px; color: var(--ink-soft); max-width: 620px; margin: 0 0 32px; }
+.btn {
+display: inline-block; padding: 14px 28px; background: var(--accent);
+color: #fff; text-decoration: none; border-radius: 8px;
+font-size: 15px; letter-spacing: 0.03em; transition: background 0.2s;
+}
+.btn:hover { background: #6f562d; }
+
+section { padding: 64px 0; }
+h2.section {
+font-family: Georgia, "Times New Roman", serif; font-weight: normal;
+font-size: 28px; margin: 0 0 24px; padding-bottom: 12px;
+border-bottom: 1px solid var(--line);
+}
+
+.location-text { color: var(--ink-soft); max-width: 640px; }
+.location-address {
+display: inline-block; margin-top: 16px; padding: 12px 18px;
+background: var(--accent-soft); border-radius: 8px;
+font-size: 15px; color: var(--ink);
+}
+
+/* Gallery wall — all photos identical size */
+.facility-gallery {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 4px;
+margin-bottom: 36px;
+width: 100%;
+}
+.facility-gallery .photo {
+aspect-ratio: 4 / 3;
+overflow: hidden;
+background: var(--accent-soft);
+border-radius: 0;
+}
+.facility-gallery .photo img {
+width: 100%; height: 100%;
+object-fit: cover; display: block;
+}
+
+.facility-list {
+list-style: none; margin: 0; padding: 0;
+display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px;
+}
+.facility-list li {
+position: relative; padding-left: 22px; font-size: 16px;
+}
+.facility-list li::before {
+content: ""; position: absolute; left: 0; top: 10px;
+width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+
+.services-grid {
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+}
+.service-card {
+background: var(--surface); border: 1px solid var(--line);
+border-radius: var(--radius); padding: 28px 24px;
+text-decoration: none; color: inherit;
+transition: border-color 0.2s, transform 0.15s;
+display: flex; flex-direction: column; gap: 8px;
+}
+.service-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.service-card h3 {
+font-family: Georgia, "Times New Roman", serif;
+font-weight: normal; font-size: 20px; margin: 0;
+}
+.service-card p { font-size: 14px; color: var(--ink-soft); margin: 0; flex: 1; }
+.service-card .arrow {
+font-size: 14px; color: var(--accent);
+letter-spacing: 0.03em; text-transform: uppercase; margin-top: 8px;
+}
+
+footer.site {
+border-top: 1px solid var(--line); background: var(--surface);
+margin-top: 40px; padding: 40px 0 32px;
+}
+footer.site .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+footer.site h3 {
+font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase;
+color: var(--accent); margin: 0 0 12px;
+}
+footer.site p, footer.site a {
+font-size: 14px; color: var(--ink-soft); margin: 0 0 6px; text-decoration: none;
+}
+footer.site a:hover { color: var(--ink); }
+.footer-bottom {
+margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line);
+font-size: 13px; color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+.hero { padding: 64px 0 56px; }
+.hero h1 { font-size: 40px; }
+.hero p { font-size: 17px; }
+.facility-gallery { grid-template-columns: repeat(2, 1fr); }
+.facility-list { grid-template-columns: 1fr; }
+.services-grid { grid-template-columns: 1fr; }
+footer.site .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+</style>
+
+</head> <body><header class="site"> <div class="wrap"> <a class="brand" href="index.html">Studio <span>Andante</span></a> <nav class="site"> <a href="index.html" class="active">Home</a> <a href="rental.html">Rental Services</a> <a href="teaching.html">Piano Teaching</a> <a href="accompaniment.html">Accompaniment</a> </nav> </div> </header><main> <section class="hero"> <div class="wrap"> <h1>Studio Andante</h1> <p>Your private music space for teaching, learning, and video recording.</p> <a class="btn" href="rental.html">Book the Studio</a> </div> </section> <section> <div class="wrap"> <h2 class="section">Location</h2> <div class="location-text"> <p>Studio Andante is located on Ping Road, Shek Mun, Shatin — easily accessible via Shek Mun MTR station, with multiple bus and minibus routes nearby.</p> <div class="location-address">On Ping Rd, Shek Mun, Shatin, New Territories</div> </div> </div> </section> <section> <div class="wrap"> <h2 class="section">Room Facilities</h2> <div class="facility-gallery"> <div class="photo"><img src="hp1.jpg" alt="" onerror="this.style.display='none';"></div> <div class="photo"><img src="hp2.jpg" alt="" onerror="this.style.display='none';"></div> <div class="photo"><img src="hp3.jpg" alt="" onerror="this.style.display='none';"></div> <div class="photo"><img src="hp4.jpg" alt="" onerror="this.style.display='none';"></div> <div class="photo"><img src="hp5.jpg" alt="" onerror="this.style.display='none';"></div> <div class="photo"><img src="hp6.jpg" alt="" onerror="this.style.display='none';"></div> <div class="photo"><img src="hp7.jpg" alt="" onerror="this.style.display='none';"></div> </div> <ul class="facility-list"> <li>Upright piano</li> <li>Music stand</li> <li>Phone recording stand</li> <li>Cozy seating area</li> <li>Air conditioning</li> <li>Free-to-use piano manuscript collection</li> <li>Floor lighting</li> <li>Foldable study desk</li> <li>2 foldable chairs</li> <li>Whiteboard</li> </ul> </div> </section> <section> <div class="wrap"> <h2 class="section">Services</h2> <div class="services-grid"> <a class="service-card" href="rental.html"> <h3>Room Rental</h3> <p>A quiet, private piano room available 24/7, bookable by the hour.</p> <span class="arrow">Learn more →</span> </a> <a class="service-card" href="teaching.html"> <h3>Piano Teaching</h3> <p>One-on-one lessons tailored to your level and goals.</p> <span class="arrow">Learn more →</span> </a> <a class="service-card" href="accompaniment.html"> <h3>Accompaniment</h3> <p>Piano accompaniment for exams, performances, and recordings.</p> <span class="arrow">Learn more →</span> </a> </div> </div> </section></main><footer class="site"> <div class="wrap"> <div class="footer-grid"> <div> <h3>Contact</h3> <p><a href="https://wa.me/85296109926" target="_blank" rel="noopener">WhatsApp: +852 9610 9926</a></p> </div> <div> <h3>Location</h3> <p>On Ping Rd, Shek Mun,<br>Shatin, New Territories</p> </div> <div> <h3>Hours</h3> <p>Open 24/7</p> </div> </div> <div class="footer-bottom">© Studio Andante</div> </div> </footer></body> </html>
